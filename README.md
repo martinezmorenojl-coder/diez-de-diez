@@ -1,0 +1,12 @@
+# Diez de Diez
+
+Juegos de listas de fútbol y baloncesto: adivina los diez nombres de cada lista con solo tres fallos.
+
+**Jugar:** https://martinezmorenojl-coder.github.io/diez-de-diez/
+
+## Cómo está organizado
+
+- `docs/`: la web que publica GitHub Pages. `docs/index.html` es la portada y cada juego tiene su carpeta (`espana/`, `inglaterra/`, `acb/`, `nba/`...).
+- `publicar.py`: genera `docs/` a partir de los juegos originales. No conviene editar `docs/` a mano, porque la siguiente publicación lo sobrescribe.
+
+Las listas se actualizan una vez al mes.

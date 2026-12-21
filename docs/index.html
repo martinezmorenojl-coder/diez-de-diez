@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diez de Diez</title>
+<meta name="description" content="Portada de Diez de Diez, una colección de juegos de listas de fútbol y baloncesto al estilo top 10. Elige deporte y después país o liga (España, Inglaterra,…">
+<link rel="icon" href="./icono.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diez de Diez">
+<meta property="og:description" content="Portada de Diez de Diez, una colección de juegos de listas de fútbol y baloncesto al estilo top 10. Elige deporte y después país o liga (España, Inglaterra,…">
+<link rel="canonical" href="https://martinezmorenojl-coder.github.io/diez-de-diez/">
+<meta property="og:url" content="https://martinezmorenojl-coder.github.io/diez-de-diez/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1f7a3d,#0c2a16);--bg2:light-dark(#1a6d36,#0a2413);--ink:#fff;--card:light-dark(#ffffff,#15201a);--cink:light-dark(#111,#f2f2f2);--mut:light-dark(#555,#aab3ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background:repeating-linear-gradient(90deg,var(--bg) 0 80px,var(--bg2) 80px 160px)}
+header{max-width:1240px;margin:auto;padding:48px 20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.ball{width:clamp(84px,16vw,150px);aspect-ratio:1;border-radius:50%;border:4px solid #fff;display:grid;place-items:center;font:clamp(30px,6vw,56px)/1 "Archivo Black",sans-serif;background:rgba(0,0,0,.18)}
+h1{font:clamp(36px,7vw,64px)/1.05 "Archivo Black",sans-serif;margin:0}
+header p{margin:8px 0 0;font-size:17px;max-width:60ch;opacity:.92}
+main{max-width:1000px;margin:auto;padding:8px 20px 56px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:12px}
+a.g{display:flex;flex-direction:column;background:var(--card);color:var(--cink);text-decoration:none;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .15s}
+a.g:hover{transform:translateY(-4px)}
+a.g:focus-visible{outline:4px solid #ffd400;outline-offset:3px}
+.flag{height:52px;display:flex}
+.flag.v{flex-direction:row}.flag.h{flex-direction:column}
+.flag.u{background:linear-gradient(#3c3b6e,#3c3b6e) 0 0/42% 54% no-repeat,repeating-linear-gradient(#b22234 0 7.69%,#fff 7.69% 15.38%)}
+.flag.x{background:linear-gradient(#ce1124,#ce1124) center/100% 22% no-repeat,linear-gradient(#ce1124,#ce1124) center/14% 100% no-repeat,#fff}
+.flag i{flex:1}
+.b{padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.b h2{margin:0;font:19px/1.1 "Archivo Black",sans-serif}
+.b small{color:var(--mut);font-size:13px;line-height:1.3}
+.b .n{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;font-weight:600;font-size:13px}
+.b .n span:last-child{background:var(--cink);color:var(--card);padding:6px 12px;border-radius:99px;font-size:13px}
+footer{max-width:1240px;margin:auto;padding:0 20px 40px;font-size:14px;opacity:.85}
+body.bk{--bg:light-dark(#c9782f,#3a2310);--bg2:light-dark(#bf6f28,#33200e)}
+.sports{max-width:1000px;margin:auto;padding:8px 20px 56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:540px){.sports{grid-template-columns:minmax(0,1fr)}}
+.sp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:210px;border-radius:18px;text-decoration:none;color:#fff;font:clamp(26px,5vw,36px)/1 "Archivo Black",sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.3);border:4px solid #fff;transition:transform .15s}
+.sp:hover{transform:translateY(-4px)}.sp:focus-visible,.back:focus-visible{outline:4px solid #ffd400;outline-offset:3px}
+.sp small{font:600 15px/1.3 Archivo,sans-serif;opacity:.9}
+.sp svg{width:84px;height:84px}
+.sp.f{background:#145c2c}.sp.k{background:#d9661a}
+.bar{max-width:1000px;margin:auto;padding:0 20px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar h2{margin:0;font:26px/1.1 "Archivo Black",sans-serif}
+.back{color:#fff;background:rgba(0,0,0,.3);border-radius:99px;padding:10px 16px;text-decoration:none;font-weight:600;font-size:15px}
+[hidden]{display:none!important}
+.top{max-width:1240px;margin:auto;padding:14px 20px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp.r{background:#ffd400;color:#111;grid-column:1/-1;min-height:150px}
+.sp.r svg{width:64px;height:64px}
+.top select{font:600 16px Archivo,sans-serif;color:#fff;background:rgba(0,0,0,.3);border:2px solid #fff;border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.top select:focus-visible{outline:4px solid #ffd400;outline-offset:2px}
+.top option{color:#111;background:#fff}
+@media(max-width:520px){header{grid-template-columns:1fr;text-align:center;justify-items:center}}
+@media(prefers-reduced-motion:reduce){a.g{transition:none}a.g:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><select id="lang" aria-label="Idioma">
+<option value="es">🇪🇸 Español</option><option value="nl">🇳🇱 Nederlands</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="el">🇬🇷 Ελληνικά</option><option value="sv">🇸🇪 Svenska</option><option value="en">🏴󠁧󠁢󠁥󠁮󠁧󠁿 English</option>
+</select></div>
+<header>
+  <div class="ball">10</div>
+  <div>
+    <h1 data-i="title">Diez de Diez</h1>
+    <p data-i="tag">Adivina los diez nombres de cada lista. Tres fallos y se acaba. Elige deporte y después el juego.</p>
+  </div>
+</header>
+<section id="home" class="sports">
+  <a class="sp f" href="#futbol"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#111" stroke-width="4"/><polygon points="50,30 69,44 62,66 38,66 31,44" fill="#111"/><path d="M50 30V6M69 44 92 37M62 66 76 86M38 66 24 86M31 44 8 37" stroke="#111" stroke-width="4"/></svg><span data-i="fut">Fútbol</span><small data-i="futS">8 juegos: España, Inglaterra, Estados Unidos, Países Bajos, Alemania, Italia, Grecia y Suecia</small></a>
+  <a class="sp k" href="#baloncesto"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#f08a24" stroke="#111" stroke-width="4"/><path d="M4 50h92M50 4v92M18 18c18 16 18 48 0 64M82 18c-18 16-18 48 0 64" fill="none" stroke="#111" stroke-width="4"/></svg><span data-i="bk">Baloncesto</span><small data-i="bkS">3 juegos: Liga ACB, Primera FEB y NBA</small></a>
+  <a class="sp r" id="rnd" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="8" cy="16" r="1.6"/></svg><span data-i="rnd">Pregunta al azar</span><small data-i="rndS">Una lista de cualquier deporte y país</small></a>
+</section>
+<section id="sport" hidden>
+  <div class="bar"><a class="back" href="#inicio" data-i="back">← Elegir deporte</a><h2 id="sportT"></h2></div>
+  <main id="games"></main>
+</section>
+<footer data-i="foot">Cada juego tiene su propio reto diario y guarda tu progreso por separado.</footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const G=[
+ {t:'Diez de Diez',n:["España", "Spanje", "Spanien", "Spagna", "Ισπανία", "Spanien", "Spain"],l:["LaLiga", "La Roja"],c:206,u:'./espana/',f:'h',s:['#c60b1e','#ffc400','#ffc400','#c60b1e']},
+ {t:'Tien van Tien',n:["Países Bajos", "Nederland", "Niederlande", "Paesi Bassi", "Ολλανδία", "Nederländerna", "Netherlands"],l:["Eredivisie", "Oranje"],c:138,u:'./paises-bajos/',f:'h',s:['#ae1c28','#ffffff','#21468b']},
+ {t:'Zehn von Zehn',n:["Alemania", "Duitsland", "Deutschland", "Germania", "Γερμανία", "Tyskland", "Germany"],l:["Bundesliga", "die Mannschaft"],c:152,u:'./alemania/',f:'h',s:['#000000','#dd0000','#ffce00']},
+ {t:'Dieci su Dieci',n:["Italia", "Italië", "Italien", "Italia", "Ιταλία", "Italien", "Italy"],l:["Serie A", "gli Azzurri"],c:130,u:'./italia/',f:'v',s:['#009246','#ffffff','#ce2b37']},
+ {t:'Δέκα στα Δέκα',n:["Grecia", "Griekenland", "Griechenland", "Grecia", "Ελλάδα", "Grekland", "Greece"],l:["Super League", "Ethniki"],c:45,u:'./grecia/',f:'h',s:['#0d5eaf','#ffffff','#0d5eaf','#ffffff','#0d5eaf','#ffffff','#0d5eaf','#ffffff','#0d5eaf']},
+ {t:'Tio av Tio',n:["Suecia", "Zweden", "Schweden", "Svezia", "Σουηδία", "Sverige", "Sweden"],l:["Allsvenskan", "Blågult"],c:39,u:'./suecia/',f:'h',s:['#005293','#005293','#fecc02','#005293','#005293']},
+ {t:'Ten out of Ten',n:["Inglaterra", "Engeland", "England", "Inghilterra", "Αγγλία", "England", "England"],l:["Premier League", "Three Lions"],c:75,u:'./inglaterra/',f:'x',s:[]},
+ {t:'Ten out of Ten',n:["Estados Unidos", "Verenigde Staten", "USA", "Stati Uniti", "ΗΠΑ", "USA", "USA"],l:["MLS", "USMNT"],c:70,u:'./estados-unidos/',f:'u',s:[]}
+];
+const B=[
+ {t:'Diez de Diez',n:'Liga ACB',l:["Liga ACB", "La Familia"],c:52,u:'./acb/',f:'h',s:['#e8741e','#e8741e','#5a2e12']},
+ {t:'Diez de Diez',n:'NBA',l:["NBA", "Team USA"],c:62,u:'./nba/',f:'h',s:['#1d428a','#1d428a','#ffffff','#c8102e']},
+ {t:'Diez de Diez',n:'Primera FEB',l:["Primera FEB", "LEB Oro"],c:41,u:'./primera-feb/',f:'h',s:['#8a1028','#8a1028','#ffc83d']}
+];
+const card=g=>`<a class="g" href="${g.u}#${LG}">
+<div class="flag ${g.f}">${g.s.map(c=>`<i style="background:${c}"></i>`).join('')}</div>
+<div class="b"><h2>${g.t}</h2><small><b>${Array.isArray(g.n)?g.n[LI]:g.n}</b> · ${g.l.join(' '+T.and+' ')}</small>
+<div class="n"><span>${g.c} ${T.lists}</span><span>${T.play}</span></div></div></a>`;
+const LANGS=['es','nl','de','it','el','sv','en'];
+const TX={
+es:{rndS:'Una lista de cualquier deporte y país',rnd:'Pregunta al azar',title:'Diez de Diez',tag:'Adivina los diez nombres de cada lista. Tres fallos y se acaba. Elige deporte y después el juego.',fut:'Fútbol',bk:'Baloncesto',futS:'8 juegos: España, Inglaterra, Estados Unidos, Países Bajos, Alemania, Italia, Grecia y Suecia',bkS:'3 juegos: Liga ACB, Primera FEB y NBA',back:'← Elegir deporte',foot:'Cada juego tiene su propio reto diario y guarda tu progreso por separado.',lists:'listas',play:'Jugar',and:'y',lang:'Idioma'},
+nl:{rndS:'Een lijst uit elke sport en elk land',rnd:'Willekeurige vraag',title:'Tien van Tien',tag:'Raad de tien namen van elke lijst. Drie fouten en het is voorbij. Kies een sport en daarna het spel.',fut:'Voetbal',bk:'Basketbal',futS:'8 spellen: Spanje, Engeland, Verenigde Staten, Nederland, Duitsland, Italië, Griekenland en Zweden',bkS:'3 spellen: Liga ACB, Primera FEB en NBA',back:'← Kies een sport',foot:'Elk spel heeft een eigen dagelijkse uitdaging en bewaart je voortgang apart.',lists:'lijsten',play:'Spelen',and:'en',lang:'Taal'},
+de:{rndS:'Eine Liste aus jeder Sportart und jedem Land',rnd:'Zufällige Frage',title:'Zehn von Zehn',tag:'Errate die zehn Namen jeder Liste. Drei Fehler und es ist vorbei. Wähle eine Sportart und dann das Spiel.',fut:'Fußball',bk:'Basketball',futS:'8 Spiele: Spanien, England, USA, Niederlande, Deutschland, Italien, Griechenland und Schweden',bkS:'3 Spiele: Liga ACB, Primera FEB und NBA',back:'← Sportart wählen',foot:'Jedes Spiel hat seine eigene Tagesaufgabe und speichert deinen Fortschritt getrennt.',lists:'Listen',play:'Spielen',and:'und',lang:'Sprache'},
+it:{rndS:'Una lista di qualsiasi sport e paese',rnd:'Domanda a caso',title:'Dieci su Dieci',tag:'Indovina i dieci nomi di ogni lista. Tre errori e finisce. Scegli lo sport e poi il gioco.',fut:'Calcio',bk:'Pallacanestro',futS:'8 giochi: Spagna, Inghilterra, Stati Uniti, Paesi Bassi, Germania, Italia, Grecia e Svezia',bkS:'3 giochi: Liga ACB, Primera FEB e NBA',back:'← Scegli lo sport',foot:'Ogni gioco ha la sua sfida quotidiana e salva i tuoi progressi separatamente.',lists:'liste',play:'Gioca',and:'e',lang:'Lingua'},
+el:{rndS:'Μια λίστα από οποιοδήποτε άθλημα και χώρα',rnd:'Τυχαία ερώτηση',title:'Δέκα στα Δέκα',tag:'Μάντεψε τα δέκα ονόματα κάθε λίστας. Τρία λάθη και τελείωσε. Διάλεξε άθλημα και μετά παιχνίδι.',fut:'Ποδόσφαιρο',bk:'Μπάσκετ',futS:'8 παιχνίδια: Ισπανία, Αγγλία, ΗΠΑ, Ολλανδία, Γερμανία, Ιταλία, Ελλάδα και Σουηδία',bkS:'3 παιχνίδια: Liga ACB, Primera FEB και NBA',back:'← Επιλογή αθλήματος',foot:'Κάθε παιχνίδι έχει τη δική του ημερήσια πρόκληση και αποθηκεύει την πρόοδό σου ξεχωριστά.',lists:'λίστες',play:'Παίξε',and:'και',lang:'Γλώσσα'},
+sv:{rndS:'En lista från vilken sport och vilket land som helst',rnd:'Slumpad fråga',title:'Tio av Tio',tag:'Gissa de tio namnen på varje lista. Tre fel och det är slut. Välj sport och sedan spel.',fut:'Fotboll',bk:'Basket',futS:'8 spel: Spanien, England, USA, Nederländerna, Tyskland, Italien, Grekland och Sverige',bkS:'3 spel: Liga ACB, Primera FEB och NBA',back:'← Välj sport',foot:'Varje spel har sin egen dagliga utmaning och sparar dina framsteg separat.',lists:'listor',play:'Spela',and:'och',lang:'Språk'},
+en:{rndS:'A list from any sport and country',rnd:'Random question',title:'Ten out of Ten',tag:'Guess the ten names on each list. Three misses and it is over. Pick a sport, then the game.',fut:'Football',bk:'Basketball',futS:'8 games: Spain, England, the USA, the Netherlands, Germany, Italy, Greece and Sweden',bkS:'3 games: Liga ACB, Primera FEB and NBA',back:'← Pick a sport',foot:'Each game has its own daily challenge and saves your progress separately.',lists:'lists',play:'Play',and:'and',lang:'Language'}};
+let LG='es';
+try{const s=localStorage.getItem('portada:lang');if(LANGS.includes(s))LG=s;else{const b=(navigator.language||'').slice(0,2);if(LANGS.includes(b))LG=b;}}catch(e){}
+let LI=LANGS.indexOf(LG),T=TX[LG];
+function applyLang(){
+ LI=LANGS.indexOf(LG);T=TX[LG];
+ document.documentElement.lang=LG;document.title=T.title;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[e.dataset.i]);
+ $('lang').value=LG;$('lang').setAttribute('aria-label',T.lang);
+}
+function show(){
+ const v=location.hash.slice(1),list=v==='futbol'?G:v==='baloncesto'?B:null;
+ $('home').hidden=!!list;$('sport').hidden=!list;
+ document.body.classList.toggle('bk',v==='baloncesto');
+ if(list){$('sportT').textContent=v==='futbol'?T.fut:T.bk;$('games').innerHTML=list.map(card).join('');}
+ scrollTo(0,0);
+}
+addEventListener('hashchange',show);
+$('lang').addEventListener('change',e=>{LG=e.target.value;try{localStorage.setItem('portada:lang',LG)}catch(x){}applyLang();const y=scrollY;show();scrollTo(0,y);});
+const pick=()=>{const A=[...G,...B],n=A.reduce((s,g)=>s+g.c,0);let r=Math.random()*n;for(const g of A){if((r-=g.c)<0)return g}return A[0]};
+const setR=()=>{$('rnd').href=pick().u+'#'+LG+'-r'};
+$('rnd').addEventListener('click',setR);$('rnd').addEventListener('pointerdown',setR);
+applyLang();show();setR();
+}
+</script>
+</body>
+</html>
