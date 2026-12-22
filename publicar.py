@@ -7,7 +7,7 @@ a SEO (seo.py) y su imagen al compartir con imagenes.py (se guarda en CARPETA_OR
 """
 import html, json, pathlib, re, shutil, sys
 
-from seo import SEO, TITULOS_PORTADA
+from seo import GOOGLE, SEO, TITULOS_PORTADA
 
 PORTADA = 'C9AZjPv1ZwHMsuTq9pVR1B'
 JUEGOS = {  # carpeta de origen: (dirección en la web, id del artifact en la portada)
@@ -55,6 +55,8 @@ def convertir(s, raiz, ruta, url):
            '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Diez de Diez">',
            f'<meta property="og:locale" content="{seo["locale"]}">', f'<meta property="og:title" content="{t}">',
            f'<meta property="og:description" content="{d}">']
+    if not ruta:
+        cab.append(f'<meta name="google-site-verification" content="{GOOGLE}">')
     if url:
         alt = html.escape(': '.join(seo['imagen']))
         cab += [f'<link rel="canonical" href="{url}{ruta}">', f'<meta property="og:url" content="{url}{ruta}">',

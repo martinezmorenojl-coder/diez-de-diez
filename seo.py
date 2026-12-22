@@ -52,3 +52,5 @@ TITULOS_PORTADA = {
     'sv': 'Tio av Tio: topp 10-quiz om fotboll och basket',
     'en': 'Ten out of Ten: Top 10 Football and Basketball Quizzes',
 }
+# Etiqueta de Google Search Console, en la portada. No quitarla: Google la vuelve a comprobar y se perdería el acceso.
+GOOGLE = 'DnwsxbB1tURNXV9E_gzMguYC7Hreyb__vILLlic-XXk'
