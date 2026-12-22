@@ -91,8 +91,10 @@ const B=[
  {t:'Diez de Diez',n:'Primera FEB',l:["Primera FEB", "LEB Oro"],c:41,u:'./primera-feb/',f:'h',s:['#8a1028','#8a1028','#ffc83d']}
 ];
 const N=[
+ {t:'Ten out of Ten',n:'NFL',l:["NFL", "Super Bowl"],c:87,u:'./nfl/',f:'h',s:['#0b2f6b','#0b2f6b','#ffffff','#e0202f']}
 ];
 const S=[
+ {t:'Diez de Diez',n:["Tenis", "Tennis", "Tennis", "Tennis", "Τένις", "Tennis", "Tennis", "Tennis"],l:["ATP", "WTA"],c:77,u:'./tenis/',f:'h',s:['#c9e265','#1f7a4d']}
 ];
 // Deportes, en el orden de las pestañas: id = lo que va tras # en la URL, i = clave del nombre en TX, a = juegos, f = forma de la camiseta (SHAPE).
 // La pestaña de un deporte sin juegos no sale. Deporte nuevo: su array, una línea aquí, su nombre en los 7 idiomas de TX y su forma en SHAPE.
@@ -107,7 +109,8 @@ const KIT={'LaLiga':['#d3122a','#ffc400','#fff','#8f0b1c','#fff'],'Premier Leagu
  'Eredivisie':['#ff7a1a','#fff','#111','#2b4aa8','#fff'],'Bundesliga':['#fff','#111','#111','#e8b400','#1c0c30'],'Serie A':['#1f63d6','#fff','#fff','#8ed1a8','#1c0c30'],
  'Super League':['#fff','#0d5eaf','#0d4f96','#7cc0f5','#1c0c30'],'Allsvenskan':['#ffd21f','#4aa3ea','#0b4a8a','#12457e','#fff'],'Superliga':['#c8102e','#fff','#fff','#f4d9b8','#1c0c30'],
  'Liga ACB':['#e8741e','#5a2e12','#fff','#ffd0a6','#1c0c30'],'NBA':['#1d428a','#c8102e','#fff','#f3a7ae','#1c0c30'],'Primera FEB':['#8a1028','#ffc83d','#fff','#ffc83d','#1c0c30'],
- 'NFL':['#0b2f6b','#e0202f','#fff','#8fd6a4','#1c0c30']};
+ 'NFL':['#0b2f6b','#e0202f','#fff','#8fd6a4','#1c0c30'],
+ 'ATP':['#c9e265','#1f7a4d','#14432c','#1d6fb8','#fff']};
 const kit=g=>KIT[g.l[0]]||['#fff6ea','#ff6f91','#27113f','#43245f','#fff6ea'];
 // Formas de camiseta (k[0] = cuerpo, k[1] = mangas). Las mismas que en portada/tema.py.
 const SHAPE={

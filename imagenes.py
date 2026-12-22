@@ -18,6 +18,7 @@ FONDO = {  # fondo y texto, los mismos que KIT en portada/index.html
     'diez-nl': ('#2b4aa8', '#fff'), 'diez-de-diez-alemania': ('#e8b400', '#1c0c30'), 'diez-italia': ('#8ed1a8', '#1c0c30'),
     'diez-grecia': ('#7cc0f5', '#1c0c30'), 'diez-suecia': ('#12457e', '#fff'), 'diez-dinamarca': ('#f4d9b8', '#1c0c30'), 'diez-acb': ('#ffd0a6', '#1c0c30'),
     'diez-nba': ('#f3a7ae', '#1c0c30'), 'diez-feb': ('#ffc83d', '#1c0c30'), 'diez-nfl': ('#8fd6a4', '#1c0c30'),
+    'diez-tenis': ('#1d6fb8', '#fff'),
 }
 CSS = """
 @font-face{font-family:Rubik;src:url(%(f)s/Rubik.ttf);font-weight:300 900}

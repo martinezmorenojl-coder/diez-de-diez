@@ -47,6 +47,9 @@ SEO = {
     'primera-feb/': dict(locale='es_ES', titulo='Quiz de Primera FEB y LEB Oro: adivina el top 10 | Diez de Diez',
                          desc='¿Sabes los campeones de la LEB, los MVP y los máximos anotadores? Adivina la lista completa con solo tres fallos. Reto diario de Primera FEB y LEB Oro.',
                          imagen=('Diez de Diez', 'Adivina el top 10 de Primera FEB y LEB Oro')),
+    'tenis/': dict(locale='es_ES', titulo='Quiz de tenis: adivina el top 10 | Diez de Diez',
+                   desc='¿Sabes quién ha ganado Roland Garros desde 2000? Adivina la lista completa con solo tres fallos. Reto diario de Grand Slam, ATP, WTA y Copa Davis, gratis.',
+                   imagen=('Diez de Diez', 'Adivina el top 10 del tenis')),
 }
 # La portada cambia de idioma sola y pone el título con JavaScript: el de cada idioma.
 TITULOS_PORTADA = {
