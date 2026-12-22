@@ -2,9 +2,12 @@
 """Genera la web (docs/) a partir de la portada y los juegos.
 
 Uso: python3 publicar.py CARPETA_ORIGEN CARPETA_DEL_REPO [URL_PUBLICA]
-CARPETA_ORIGEN contiene portada/, la-decena/, diez-nl/... Para un juego nuevo, añadir una línea a JUEGOS.
+CARPETA_ORIGEN contiene portada/, la-decena/, diez-nl/... Para un juego nuevo, añadir una línea a JUEGOS, sus textos
+a SEO (seo.py) y su imagen al compartir con imagenes.py (se guarda en CARPETA_ORIGEN/web/compartir/).
 """
-import html, pathlib, re, sys
+import html, json, pathlib, re, shutil, sys
+
+from seo import SEO, TITULOS_PORTADA
 
 PORTADA = 'C9AZjPv1ZwHMsuTq9pVR1B'
 JUEGOS = {  # carpeta de origen: (dirección en la web, id del artifact en la portada)
@@ -25,24 +28,40 @@ ICONO = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect wi
          '<text x="60" y="80" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="42" text-anchor="middle" fill="#27113f">10</text></g></svg>\n')
 
 
+def imagen(ruta):
+    return (ruta.strip('/') or 'portada') + '.png'
+
+
+def cambiar(patron, nuevo, s, ruta):
+    s, n = re.subn(patron, lambda _: nuevo, s, count=1)
+    if not n:
+        raise SystemExit(f'No encuentro {patron} en «{ruta or "portada"}»')
+    return s
+
+
 def convertir(s, raiz, ruta, url):
     s = s.replace(f'https://claude.ai/artifact/{PORTADA}', raiz)
     for destino, art in JUEGOS.values():
         s = s.replace(f'https://claude.ai/artifact/{art}', f'{raiz}{destino}/')
     # En una web propia se navega en la misma pestaña.
     s = s.replace(' target="_blank" rel="noopener"', '')
-    titulo = re.search(r'<title>(.*?)</title>', s).group(1)
-    m = re.search(r'<meta name="claude:search" content="([^"]*)">', s)
-    desc = html.unescape(m.group(1))
-    if len(desc) > 160:
-        desc = desc[:157].rsplit(' ', 1)[0] + '…'
-    d = html.escape(desc)
+    seo = SEO[ruta]
+    t, d = html.escape(seo['titulo']), html.escape(seo['desc'])
+    s = cambiar(r'<title>.*?</title>', f'<title>{t}</title>', s, ruta)
+    if not ruta:
+        titulos = json.dumps(TITULOS_PORTADA, ensure_ascii=False)
+        s = cambiar(r'document\.title=T\.title', f'document.title=({titulos})[LG]', s, ruta)
     cab = [f'<meta name="description" content="{d}">', f'<link rel="icon" href="{raiz}icono.svg" type="image/svg+xml">',
-           '<meta property="og:type" content="website">', f'<meta property="og:title" content="{titulo}">',
+           '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Diez de Diez">',
+           f'<meta property="og:locale" content="{seo["locale"]}">', f'<meta property="og:title" content="{t}">',
            f'<meta property="og:description" content="{d}">']
     if url:
-        cab += [f'<link rel="canonical" href="{url}{ruta}">', f'<meta property="og:url" content="{url}{ruta}">']
-    s = s.replace(m.group(0), '\n'.join(cab))
+        alt = html.escape(': '.join(seo['imagen']))
+        cab += [f'<link rel="canonical" href="{url}{ruta}">', f'<meta property="og:url" content="{url}{ruta}">',
+                f'<meta property="og:image" content="{url}compartir/{imagen(ruta)}">', '<meta property="og:image:width" content="1200">',
+                '<meta property="og:image:height" content="630">', f'<meta property="og:image:alt" content="{alt}">',
+                '<meta name="twitter:card" content="summary_large_image">']
+    s = cambiar(r'<meta name="claude:search" content="[^"]*">', '\n'.join(cab), s, ruta)
     if 'claude.ai' in s:
         raise SystemExit(f'Queda un enlace a claude.ai en «{ruta or "portada"}»: ¿falta un juego en JUEGOS?')
     return s
@@ -57,6 +76,8 @@ def main():
     for ruta, s in listas:
         (docs / ruta).mkdir(parents=True, exist_ok=True)
         (docs / ruta / 'index.html').write_text(s, encoding='utf-8')
+        (docs / 'compartir').mkdir(exist_ok=True)
+        shutil.copyfile(origen / 'web' / 'compartir' / imagen(ruta), docs / 'compartir' / imagen(ruta))
     (docs / 'icono.svg').write_text(ICONO, encoding='utf-8')
     (docs / '.nojekyll').write_text('')
     if url:
