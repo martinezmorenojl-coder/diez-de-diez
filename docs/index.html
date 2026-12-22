@@ -3,14 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Diez de Diez</title>
-<meta name="description" content="Portada de Diez de Diez, una colección de juegos de listas de fútbol y baloncesto al estilo top 10. Elige deporte y después país o liga (España, Inglaterra,…">
+<title>Diez de Diez: juegos de fútbol y baloncesto tipo top 10</title>
+<meta name="description" content="Adivina los diez nombres de cada lista con solo tres fallos. Quiz diario y gratis de LaLiga, Premier, Serie A, Bundesliga, MLS, Liga ACB, NBA y más.">
 <link rel="icon" href="./icono.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Diez de Diez">
-<meta property="og:description" content="Portada de Diez de Diez, una colección de juegos de listas de fútbol y baloncesto al estilo top 10. Elige deporte y después país o liga (España, Inglaterra,…">
+<meta property="og:site_name" content="Diez de Diez">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Diez de Diez: juegos de fútbol y baloncesto tipo top 10">
+<meta property="og:description" content="Adivina los diez nombres de cada lista con solo tres fallos. Quiz diario y gratis de LaLiga, Premier, Serie A, Bundesliga, MLS, Liga ACB, NBA y más.">
 <link rel="canonical" href="https://martinezmorenojl-coder.github.io/diez-de-diez/">
 <meta property="og:url" content="https://martinezmorenojl-coder.github.io/diez-de-diez/">
+<meta property="og:image" content="https://martinezmorenojl-coder.github.io/diez-de-diez/compartir/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Diez de Diez: Adivina los diez nombres de cada lista">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;900&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -106,7 +113,7 @@ const HOME={es:'LaLiga',nl:'Eredivisie',de:'Bundesliga',it:'Serie A',el:'Super L
 let LI=LANGS.indexOf(LG),T=TX[LG];
 function applyLang(){
  LI=LANGS.indexOf(LG);T=TX[LG];
- document.documentElement.lang=LG;document.title=T.title;
+ document.documentElement.lang=LG;document.title=({"es": "Diez de Diez: juegos de fútbol y baloncesto tipo top 10", "nl": "Tien van Tien: top 10-quiz over voetbal en basketbal", "de": "Zehn von Zehn: Top-10-Quiz zu Fußball und Basketball", "it": "Dieci su Dieci: quiz top 10 di calcio e pallacanestro", "el": "Δέκα στα Δέκα: κουίζ top 10 για ποδόσφαιρο και μπάσκετ", "sv": "Tio av Tio: topp 10-quiz om fotboll och basket", "en": "Ten out of Ten: Top 10 Football and Basketball Quizzes"})[LG];
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[e.dataset.i]);
  $('lang').value=LG;$('lang').setAttribute('aria-label',T.lang);
 }
