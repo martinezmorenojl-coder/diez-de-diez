@@ -96,7 +96,7 @@ const KIT={'LaLiga':['#d3122a','#ffc400','#fff','#8f0b1c','#fff'],'Premier Leagu
  'Liga ACB':['#e8741e','#5a2e12','#fff','#ffd0a6','#1c0c30'],'NBA':['#1d428a','#c8102e','#fff','#f3a7ae','#1c0c30'],'Primera FEB':['#8a1028','#ffc83d','#fff','#ffc83d','#1c0c30']};
 const kit=g=>KIT[g.l[0]]||['#fff6ea','#ff6f91','#27113f','#43245f','#fff6ea'];
 const shirt=(g,bal)=>{const k=kit(g);return `<svg viewBox="0 0 120 108" aria-hidden="true">${bal?`<path d="M38 4Q40 36 24 46V104H96V46Q80 36 82 4H72Q60 34 48 4Z" fill="${k[0]}"/><path d="M38 4Q40 36 24 46V54Q46 40 44 4ZM82 4Q80 36 96 46V54Q74 40 76 4Z" fill="${k[1]}"/><path d="M78 104Q86 80 82 47L96 54V104Z" opacity=".12"/>`:`<path d="M38 6 14 18 2 46 22 56 30 46V104H90V46L98 56 118 46 106 18 82 6Q60 24 38 6Z" fill="${k[0]}"/><path d="M14 18 2 46 22 56 30 46ZM106 18 118 46 98 56 90 46ZM38 6Q60 24 82 6L76 4Q60 15 44 4Z" fill="${k[1]}"/><path d="M72 104Q82 70 76 11L82 6 90 10V104Z" opacity=".1"/>`}<text x="60" y="78" fill="${k[2]}">10</text></svg>`};
-const card=g=>{const k=kit(g),n=Array.isArray(g.n)?g.n[LI]:g.n,l=g.l.filter(x=>x!==n);return `<a class="g" style="background:${k[3]};color:${k[4]}" href="${g.u}#${LG}">${shirt(g,B.includes(g))}<h3>${n}</h3><small>${l.join(' '+T.and+' ')}</small><b>${g.c} ${T.lists}</b></a>`};
+const card=g=>{const k=kit(g),n=Array.isArray(g.n)?g.n[LI]:g.n,l=g.l.filter(x=>x!==n);return `<a class="g" style="background:${k[3]};color:${k[4]}" href="${g.u}#${tail()}">${shirt(g,B.includes(g))}<h3>${n}</h3><small>${l.join(' '+T.and+' ')}</small><b>${g.c} ${T.lists}</b></a>`};
 const LANGS=['es','nl','de','it','el','sv','en'];
 const TX={
 es:{day:'Jugar el reto del día',rndS:'Una lista de cualquier deporte y país',rnd:'Pregunta al azar',title:'Diez de Diez',tag:'Adivina los diez nombres de cada lista. Tres fallos y se acaba. Elige deporte y después el juego.',fut:'Fútbol',bk:'Baloncesto',futS:'8 juegos: España, Inglaterra, Estados Unidos, Países Bajos, Alemania, Italia, Grecia y Suecia',bkS:'3 juegos: Liga ACB, Primera FEB y NBA',back:'← Elegir deporte',foot:'Cada juego tiene su propio reto diario y guarda tu progreso por separado.',lists:'listas',play:'Jugar',and:'y',lang:'Idioma'},
@@ -107,6 +107,14 @@ el:{day:'Παίξε την πρόκληση της ημέρας',rndS:'Μια λ
 sv:{day:'Spela dagens lista',rndS:'En lista från vilken sport och vilket land som helst',rnd:'Slumpad fråga',title:'Tio av Tio',tag:'Gissa de tio namnen på varje lista. Tre fel och det är slut. Välj sport och sedan spel.',fut:'Fotboll',bk:'Basket',futS:'8 spel: Spanien, England, USA, Nederländerna, Tyskland, Italien, Grekland och Sverige',bkS:'3 spel: Liga ACB, Primera FEB och NBA',back:'← Välj sport',foot:'Varje spel har sin egen dagliga utmaning och sparar dina framsteg separat.',lists:'listor',play:'Spela',and:'och',lang:'Språk'},
 en:{day:'Play the daily list',rndS:'A list from any sport and country',rnd:'Random question',title:'Ten out of Ten',tag:'Guess the ten names on each list. Three misses and it is over. Pick a sport, then the game.',fut:'Football',bk:'Basketball',futS:'8 games: Spain, England, the USA, the Netherlands, Germany, Italy, Greece and Sweden',bkS:'3 games: Liga ACB, Primera FEB and NBA',back:'← Pick a sport',foot:'Each game has its own daily challenge and saves your progress separately.',lists:'lists',play:'Play',and:'and',lang:'Language'}};
 let LG='es';
+// Acceso de administrador: #<clave> se guarda aquí y se pasa a los juegos, que son quienes la comprueban (portada/i18n.py).
+let KEY='';
+try{
+ const k=/^#(k[a-z0-9]{11})$/.exec(location.hash)?.[1];
+ if(k){localStorage.setItem('portada:k',k);history.replaceState(null,'',location.pathname+location.search)}
+ KEY=k||localStorage.getItem('portada:k')||'';
+}catch(e){}
+const tail=()=>LG+(KEY?'-'+KEY:'');
 try{const s=localStorage.getItem('portada:lang');if(LANGS.includes(s))LG=s;else{const b=(navigator.language||'').slice(0,2);if(LANGS.includes(b))LG=b;}}catch(e){}
 // El título y el texto grandes salen de las frases de tag; el reto del día abre el juego del idioma elegido.
 for(const k in TX){const s=TX[k].tag.split('. ');TX[k].h=s[0];TX[k].p=s[1]+'.'}
@@ -122,12 +130,12 @@ function show(){
  const bk=location.hash==='#baloncesto',d=bk?B[0]:G.find(g=>g.l[0]===HOME[LG])||G[0];
  $('games').innerHTML=(bk?B:G).map(card).join('');
  $(bk?'tB':'tF').setAttribute('aria-current','true');$(bk?'tF':'tB').removeAttribute('aria-current');
- $('daily').href=d.u+'#'+LG;$('kit').innerHTML=shirt(d,bk);
+ $('daily').href=d.u+'#'+tail();$('kit').innerHTML=shirt(d,bk);
 }
 addEventListener('hashchange',show);
 $('lang').addEventListener('change',e=>{LG=e.target.value;try{localStorage.setItem('portada:lang',LG)}catch(x){}applyLang();const y=scrollY;show();scrollTo(0,y);});
 const pick=()=>{const A=[...G,...B],n=A.reduce((s,g)=>s+g.c,0);let r=Math.random()*n;for(const g of A){if((r-=g.c)<0)return g}return A[0]};
-const setR=()=>{$('rnd').href=pick().u+'#'+LG+'-r'};
+const setR=()=>{$('rnd').href=pick().u+'#'+tail()+'-r'};
 $('rnd').addEventListener('click',setR);$('rnd').addEventListener('pointerdown',setR);
 applyLang();show();setR();
 }
