@@ -19,6 +19,7 @@ JUEGOS = {  # carpeta de origen: (dirección en la web, id del artifact en la po
     'diez-italia': ('italia', '6x9cb7Qrabo4tT4dhvy1Ld'),
     'diez-grecia': ('grecia', '68sX89nXKhunroZKTR8u1j'),
     'diez-suecia': ('suecia', 'B9Thcz22783CxtJ3j3aTdr'),
+    'diez-dinamarca': ('dinamarca', '7G5xXNhyr3aQfRBLKLHebg'),
     'diez-acb': ('acb', 'AgujpFUKUFhoq4S1X5V1H2'),
     'diez-nba': ('nba', 'TjyHBfyY2rt8rsq3fovusL'),
     'diez-feb': ('primera-feb', '95Ke9ZxxPejrQj9pd7DtnM'),
