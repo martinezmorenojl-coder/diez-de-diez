@@ -430,7 +430,7 @@ if(cur!==N){
  const done=new WeakMap(),put=(e,t)=>{done.set(e,t);if(e.textContent!==t)e.textContent=t},was=e=>done.get(e)===e.textContent;
  const daily=()=>$('tDaily')?.getAttribute('aria-pressed')==='true';
  function fix(){
-  const X=TR[cur]||{t:{},s:{},g:{}},tt=v=>X.t[v]||v;
+  const X=TR[cur]||(N==='bg'&&TR.en)||{t:{},s:{},g:{}},tt=v=>X.t[v]||v;
   const qt=$('qTitle');if(qt&&!was(qt)){const m=daily()&&/^[^:]*?(\d+): /.exec(qt.textContent);const rest=m?qt.textContent.slice(m[0].length):qt.textContent;if(m||X.t[rest])put(qt,(m?F(T.day,{d:m[1]}):'')+tt(rest))}
   const qs=$('qSub');if(qs&&!was(qs)&&X.s[qs.textContent.trim()])put(qs,X.s[qs.textContent.trim()]);
   document.querySelectorAll('.card strong').forEach(e=>{if(!was(e)&&X.t[e.textContent])put(e,X.t[e.textContent])});
