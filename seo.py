@@ -35,6 +35,9 @@ SEO = {
     'dinamarca/': dict(locale='da_DK', titulo='Fodboldquiz Superliga: gæt top 10 | Ti ud af Ti',
                        desc='Kender du Superligaens mest scorende spillere eller dem med flest landskampe? Gæt hele listen med kun tre fejl. Gratis fodboldquiz hver dag.',
                        imagen=('Ti ud af Ti', 'Gæt top 10 i dansk fodbold')),
+    'bulgaria/': dict(locale='bg_BG', titulo='Футболен куиз България: познай топ 10 | Десет от десет',
+                      desc='Знаеш ли голмайсторите на Първа лига или играчите с най-много мачове за националния? Познай целия списък само с три грешки. Безплатен футболен куиз всеки ден.',
+                      imagen=('Десет от десет', 'Познай топ 10 в българския футбол')),
     'acb/': dict(locale='es_ES', titulo='Quiz de la Liga ACB: adivina el top 10 | Diez de Diez',
                  desc='¿Sabes los máximos anotadores de la Liga ACB? Adivina la lista completa con solo tres fallos. Reto diario de ACB, Copa del Rey, Euroliga y selección.',
                  imagen=('Diez de Diez', 'Adivina el top 10 de la Liga ACB')),
@@ -60,6 +63,7 @@ TITULOS_PORTADA = {
     'el': 'Δέκα στα Δέκα: κουίζ top 10 για ποδόσφαιρο και μπάσκετ',
     'sv': 'Tio av Tio: topp 10-quiz om fotboll och basket',
     'da': 'Ti ud af Ti: top 10-quiz om fodbold og basketball',
+    'bg': 'Десет от десет: топ 10 куиз за футбол и баскетбол',
     'en': 'Ten out of Ten: Top 10 Football and Basketball Quizzes',
 }
 # Etiqueta de Google Search Console, en la portada. No quitarla: Google la vuelve a comprobar y se perdería el acceso.
