@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Diez de Diez: juegos de fútbol y baloncesto tipo top 10</title>
+<title>Pleno al diez: juegos de fútbol y baloncesto tipo top 10</title>
 <meta name="description" content="Adivina los diez nombres de cada lista con solo tres fallos. Quiz diario y gratis de LaLiga, Premier, Serie A, Bundesliga, MLS, Liga ACB, NBA y más.">
 <link rel="icon" href="./icono.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Diez de Diez">
+<meta property="og:site_name" content="Pleno al diez">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Diez de Diez: juegos de fútbol y baloncesto tipo top 10">
+<meta property="og:title" content="Pleno al diez: juegos de fútbol y baloncesto tipo top 10">
 <meta property="og:description" content="Adivina los diez nombres de cada lista con solo tres fallos. Quiz diario y gratis de LaLiga, Premier, Serie A, Bundesliga, MLS, Liga ACB, NBA y más.">
 <meta name="google-site-verification" content="DnwsxbB1tURNXV9E_gzMguYC7Hreyb__vILLlic-XXk">
 <link rel="canonical" href="https://martinezmorenojl-coder.github.io/diez-de-diez/">
@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://martinezmorenojl-coder.github.io/diez-de-diez/compartir/portada.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Diez de Diez: Adivina los diez nombres de cada lista">
+<meta property="og:image:alt" content="Pleno al diez: Adivina los diez nombres de cada lista">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;700;900&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -58,7 +58,7 @@ footer{font-size:14px;color:#d9c6ec}
 </head>
 <body>
 <div class="in">
-<header class="top"><h1 data-i="title">Diez de Diez</h1><select id="lang" aria-label="Idioma">
+<header class="top"><h1 data-i="title">Pleno al diez</h1><select id="lang" aria-label="Idioma">
 <option value="es">🇪🇸 Español</option><option value="nl">🇳🇱 Nederlands</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="el">🇬🇷 Ελληνικά</option><option value="sv">🇸🇪 Svenska</option><option value="en">🏴󠁧󠁢󠁥󠁮󠁧󠁿 English</option><option value="da">🇩🇰 Dansk</option><option value="bg">🇧🇬 Български</option>
 </select></header>
 <section class="hero">
@@ -75,7 +75,7 @@ footer{font-size:14px;color:#d9c6ec}
 {
 const $=i=>document.getElementById(i);
 const G=[
- {t:'Diez de Diez',n:["España", "Spanje", "Spanien", "Spagna", "Ισπανία", "Spanien", "Spain", "Spanien", "Испания"],l:["LaLiga", "La Roja"],c:206,u:'./espana/',f:'h',s:['#c60b1e','#ffc400','#ffc400','#c60b1e']},
+ {t:'Pleno al diez',n:["España", "Spanje", "Spanien", "Spagna", "Ισπανία", "Spanien", "Spain", "Spanien", "Испания"],l:["LaLiga", "La Roja"],c:206,u:'./espana/',f:'h',s:['#c60b1e','#ffc400','#ffc400','#c60b1e']},
  {t:'Tien van Tien',n:["Países Bajos", "Nederland", "Niederlande", "Paesi Bassi", "Ολλανδία", "Nederländerna", "Netherlands", "Holland", "Нидерландия"],l:["Eredivisie", "Oranje"],c:138,u:'./paises-bajos/',f:'h',s:['#ae1c28','#ffffff','#21468b']},
  {t:'Zehn von Zehn',n:["Alemania", "Duitsland", "Deutschland", "Germania", "Γερμανία", "Tyskland", "Germany", "Tyskland", "Германия"],l:["Bundesliga", "die Mannschaft"],c:152,u:'./alemania/',f:'h',s:['#000000','#dd0000','#ffce00']},
  {t:'Dieci su Dieci',n:["Italia", "Italië", "Italien", "Italia", "Ιταλία", "Italien", "Italy", "Italien", "Италия"],l:["Serie A", "gli Azzurri"],c:130,u:'./italia/',f:'v',s:['#009246','#ffffff','#ce2b37']},
@@ -83,19 +83,19 @@ const G=[
  {t:'Tio av Tio',n:["Suecia", "Zweden", "Schweden", "Svezia", "Σουηδία", "Sverige", "Sweden", "Sverige", "Швеция"],l:["Allsvenskan", "Blågult"],c:45,u:'./suecia/',f:'h',s:['#005293','#005293','#fecc02','#005293','#005293']},
  {t:'Ti ud af Ti',n:["Dinamarca", "Denemarken", "Dänemark", "Danimarca", "Δανία", "Danmark", "Denmark", "Danmark", "Дания"],l:["Superliga", "De rød-hvide"],c:63,u:'./dinamarca/',f:'h',s:['#c8102e','#ffffff','#c8102e']},
  {t:'Десет от десет',n:["Bulgaria", "Bulgarije", "Bulgarien", "Bulgaria", "Βουλγαρία", "Bulgarien", "Bulgaria", "Bulgarien", "България"],l:["Parva Liga", "Лъвовете"],c:88,u:'./bulgaria/',f:'h',s:['#ffffff','#00966e','#d62612']},
- {t:'Ten out of Ten',n:["Inglaterra", "Engeland", "England", "Inghilterra", "Αγγλία", "England", "England", "England", "Англия"],l:["Premier League", "Three Lions"],c:75,u:'./inglaterra/',f:'x',s:[]},
- {t:'Ten out of Ten',n:["Estados Unidos", "Verenigde Staten", "USA", "Stati Uniti", "ΗΠΑ", "USA", "USA", "USA", "САЩ"],l:["MLS", "USMNT"],c:70,u:'./estados-unidos/',f:'u',s:[]}
+ {t:'Perfect Ten',n:["Inglaterra", "Engeland", "England", "Inghilterra", "Αγγλία", "England", "England", "England", "Англия"],l:["Premier League", "Three Lions"],c:75,u:'./inglaterra/',f:'x',s:[]},
+ {t:'Perfect Ten',n:["Estados Unidos", "Verenigde Staten", "USA", "Stati Uniti", "ΗΠΑ", "USA", "USA", "USA", "САЩ"],l:["MLS", "USMNT"],c:70,u:'./estados-unidos/',f:'u',s:[]}
 ];
 const B=[
- {t:'Diez de Diez',n:'Liga ACB',l:["Liga ACB", "La Familia"],c:52,u:'./acb/',f:'h',s:['#e8741e','#e8741e','#5a2e12']},
- {t:'Diez de Diez',n:'NBA',l:["NBA", "Team USA"],c:62,u:'./nba/',f:'h',s:['#1d428a','#1d428a','#ffffff','#c8102e']},
- {t:'Diez de Diez',n:'Primera FEB',l:["Primera FEB", "LEB Oro"],c:41,u:'./primera-feb/',f:'h',s:['#8a1028','#8a1028','#ffc83d']}
+ {t:'Pleno al diez',n:'Liga ACB',l:["Liga ACB", "La Familia"],c:52,u:'./acb/',f:'h',s:['#e8741e','#e8741e','#5a2e12']},
+ {t:'Pleno al diez',n:'NBA',l:["NBA", "Team USA"],c:62,u:'./nba/',f:'h',s:['#1d428a','#1d428a','#ffffff','#c8102e']},
+ {t:'Pleno al diez',n:'Primera FEB',l:["Primera FEB", "LEB Oro"],c:41,u:'./primera-feb/',f:'h',s:['#8a1028','#8a1028','#ffc83d']}
 ];
 const N=[
- {t:'Ten out of Ten',n:'NFL',l:["NFL", "Super Bowl"],c:87,u:'./nfl/',f:'h',s:['#0b2f6b','#0b2f6b','#ffffff','#e0202f']}
+ {t:'Perfect Ten',n:'NFL',l:["NFL", "Super Bowl"],c:87,u:'./nfl/',f:'h',s:['#0b2f6b','#0b2f6b','#ffffff','#e0202f']}
 ];
 const S=[
- {t:'Diez de Diez',n:["Tenis", "Tennis", "Tennis", "Tennis", "Τένις", "Tennis", "Tennis", "Tennis", "Тенис"],l:["ATP", "WTA"],c:77,u:'./tenis/',f:'h',s:['#c9e265','#1f7a4d']}
+ {t:'Pleno al diez',n:["Tenis", "Tennis", "Tennis", "Tennis", "Τένις", "Tennis", "Tennis", "Tennis", "Тенис"],l:["ATP", "WTA"],c:77,u:'./tenis/',f:'h',s:['#c9e265','#1f7a4d']}
 ];
 const F=[];
 const C=[];
@@ -133,13 +133,13 @@ const shirt=g=>{const k=kit(g);return `<svg viewBox="0 0 120 108" aria-hidden="t
 const card=g=>{const k=kit(g),n=Array.isArray(g.n)?g.n[LI]||g.n[0]:g.n,l=g.l.filter(x=>x!==n);return `<a class="g" style="background:${k[3]};color:${k[4]}" href="${g.u}#${tail()}">${shirt(g)}<h3>${n}</h3><small>${l.join(' '+T.and+' ')}</small><b>${g.c} ${T.lists}</b></a>`};
 const LANGS=['es','nl','de','it','el','sv','en','da','bg'];
 const TX={
-es:{day:'Jugar el reto del día',rndS:'Una lista de cualquier deporte y país',rnd:'Pregunta al azar',title:'Diez de Diez',tag:'Adivina los diez nombres de cada lista. Tres fallos y se acaba. Elige deporte y después el juego.',fut:'Fútbol',bk:'Baloncesto',nfl:'NFL',ten:'Tenis',f1:'F1',cic:'Ciclismo',futS:'10 juegos: España, Inglaterra, Estados Unidos, Países Bajos, Alemania, Italia, Grecia, Suecia, Dinamarca y Bulgaria',bkS:'3 juegos: Liga ACB, Primera FEB y NBA',back:'← Elegir deporte',foot:'Cada juego tiene su propio reto diario y guarda tu progreso por separado.',lists:'listas',play:'Jugar',and:'y',lang:'Idioma'},
+es:{day:'Jugar el reto del día',rndS:'Una lista de cualquier deporte y país',rnd:'Pregunta al azar',title:'Pleno al diez',tag:'Adivina los diez nombres de cada lista. Tres fallos y se acaba. Elige deporte y después el juego.',fut:'Fútbol',bk:'Baloncesto',nfl:'NFL',ten:'Tenis',f1:'F1',cic:'Ciclismo',futS:'10 juegos: España, Inglaterra, Estados Unidos, Países Bajos, Alemania, Italia, Grecia, Suecia, Dinamarca y Bulgaria',bkS:'3 juegos: Liga ACB, Primera FEB y NBA',back:'← Elegir deporte',foot:'Cada juego tiene su propio reto diario y guarda tu progreso por separado.',lists:'listas',play:'Jugar',and:'y',lang:'Idioma'},
 nl:{day:'Speel de lijst van de dag',rndS:'Een lijst uit elke sport en elk land',rnd:'Willekeurige vraag',title:'Tien van Tien',tag:'Raad de tien namen van elke lijst. Drie fouten en het is voorbij. Kies een sport en daarna het spel.',fut:'Voetbal',bk:'Basketbal',nfl:'NFL',ten:'Tennis',f1:'F1',cic:'Wielrennen',futS:'10 spellen: Spanje, Engeland, Verenigde Staten, Nederland, Duitsland, Italië, Griekenland, Zweden, Denemarken en Bulgarije',bkS:'3 spellen: Liga ACB, Primera FEB en NBA',back:'← Kies een sport',foot:'Elk spel heeft een eigen dagelijkse uitdaging en bewaart je voortgang apart.',lists:'lijsten',play:'Spelen',and:'en',lang:'Taal'},
 de:{day:'Tagesrätsel spielen',rndS:'Eine Liste aus jeder Sportart und jedem Land',rnd:'Zufällige Frage',title:'Zehn von Zehn',tag:'Errate die zehn Namen jeder Liste. Drei Fehler und es ist vorbei. Wähle eine Sportart und dann das Spiel.',fut:'Fußball',bk:'Basketball',nfl:'NFL',ten:'Tennis',f1:'F1',cic:'Radsport',futS:'10 Spiele: Spanien, England, USA, Niederlande, Deutschland, Italien, Griechenland, Schweden, Dänemark und Bulgarien',bkS:'3 Spiele: Liga ACB, Primera FEB und NBA',back:'← Sportart wählen',foot:'Jedes Spiel hat seine eigene Tagesaufgabe und speichert deinen Fortschritt getrennt.',lists:'Listen',play:'Spielen',and:'und',lang:'Sprache'},
 it:{day:'Gioca la sfida del giorno',rndS:'Una lista di qualsiasi sport e paese',rnd:'Domanda a caso',title:'Dieci su Dieci',tag:'Indovina i dieci nomi di ogni lista. Tre errori e finisce. Scegli lo sport e poi il gioco.',fut:'Calcio',bk:'Pallacanestro',nfl:'NFL',ten:'Tennis',f1:'F1',cic:'Ciclismo',futS:'10 giochi: Spagna, Inghilterra, Stati Uniti, Paesi Bassi, Germania, Italia, Grecia, Svezia, Danimarca e Bulgaria',bkS:'3 giochi: Liga ACB, Primera FEB e NBA',back:'← Scegli lo sport',foot:'Ogni gioco ha la sua sfida quotidiana e salva i tuoi progressi separatamente.',lists:'liste',play:'Gioca',and:'e',lang:'Lingua'},
 el:{day:'Παίξε την πρόκληση της ημέρας',rndS:'Μια λίστα από οποιοδήποτε άθλημα και χώρα',rnd:'Τυχαία ερώτηση',title:'Δέκα στα Δέκα',tag:'Μάντεψε τα δέκα ονόματα κάθε λίστας. Τρία λάθη και τελείωσε. Διάλεξε άθλημα και μετά παιχνίδι.',fut:'Ποδόσφαιρο',bk:'Μπάσκετ',nfl:'NFL',ten:'Τένις',f1:'F1',cic:'Ποδηλασία',futS:'10 παιχνίδια: Ισπανία, Αγγλία, ΗΠΑ, Ολλανδία, Γερμανία, Ιταλία, Ελλάδα, Σουηδία, Δανία και Βουλγαρία',bkS:'3 παιχνίδια: Liga ACB, Primera FEB και NBA',back:'← Επιλογή αθλήματος',foot:'Κάθε παιχνίδι έχει τη δική του ημερήσια πρόκληση και αποθηκεύει την πρόοδό σου ξεχωριστά.',lists:'λίστες',play:'Παίξε',and:'και',lang:'Γλώσσα'},
 sv:{day:'Spela dagens lista',rndS:'En lista från vilken sport och vilket land som helst',rnd:'Slumpad fråga',title:'Tio av Tio',tag:'Gissa de tio namnen på varje lista. Tre fel och det är slut. Välj sport och sedan spel.',fut:'Fotboll',bk:'Basket',nfl:'NFL',ten:'Tennis',f1:'F1',cic:'Cykling',futS:'10 spel: Spanien, England, USA, Nederländerna, Tyskland, Italien, Grekland, Sverige, Danmark och Bulgarien',bkS:'3 spel: Liga ACB, Primera FEB och NBA',back:'← Välj sport',foot:'Varje spel har sin egen dagliga utmaning och sparar dina framsteg separat.',lists:'listor',play:'Spela',and:'och',lang:'Språk'},
-en:{day:'Play the daily list',rndS:'A list from any sport and country',rnd:'Random question',title:'Ten out of Ten',tag:'Guess the ten names on each list. Three misses and it is over. Pick a sport, then the game.',fut:'Football',bk:'Basketball',nfl:'NFL',ten:'Tennis',f1:'F1',cic:'Cycling',futS:'10 games: Spain, England, the USA, the Netherlands, Germany, Italy, Greece, Sweden, Denmark and Bulgaria',bkS:'3 games: Liga ACB, Primera FEB and NBA',back:'← Pick a sport',foot:'Each game has its own daily challenge and saves your progress separately.',lists:'lists',play:'Play',and:'and',lang:'Language'},
+en:{day:'Play the daily list',rndS:'A list from any sport and country',rnd:'Random question',title:'Perfect Ten',tag:'Guess the ten names on each list. Three misses and it is over. Pick a sport, then the game.',fut:'Football',bk:'Basketball',nfl:'NFL',ten:'Tennis',f1:'F1',cic:'Cycling',futS:'10 games: Spain, England, the USA, the Netherlands, Germany, Italy, Greece, Sweden, Denmark and Bulgaria',bkS:'3 games: Liga ACB, Primera FEB and NBA',back:'← Pick a sport',foot:'Each game has its own daily challenge and saves your progress separately.',lists:'lists',play:'Play',and:'and',lang:'Language'},
 da:{day:'Spil dagens liste',rndS:'En liste fra enhver sport og ethvert land',rnd:'Tilfældigt spørgsmål',title:'Ti ud af Ti',tag:'Gæt de ti navne på hver liste. Tre fejl, og så er det slut. Vælg sport og derefter spil.',fut:'Fodbold',bk:'Basketball',nfl:'NFL',ten:'Tennis',f1:'F1',cic:'Cykling',futS:'10 spil: Spanien, England, USA, Holland, Tyskland, Italien, Grækenland, Sverige, Danmark og Bulgarien',bkS:'3 spil: Liga ACB, Primera FEB og NBA',back:'← Vælg sport',foot:'Hvert spil har sin egen daglige udfordring og gemmer dine fremskridt separat.',lists:'lister',play:'Spil',and:'og',lang:'Sprog'},
 bg:{day:'Играй списъка на деня',rndS:'Списък от всеки спорт и държава',rnd:'Случаен въпрос',title:'Десет от десет',tag:'Познай десетте имена от всеки списък. Три грешки и край. Избери спорт, а после играта.',fut:'Футбол',bk:'Баскетбол',nfl:'NFL',ten:'Тенис',f1:'F1',cic:'Колоездене',futS:'10 игри: Испания, Англия, САЩ, Нидерландия, Германия, Италия, Гърция, Швеция, Дания и България',bkS:'3 игри: Liga ACB, Primera FEB и NBA',back:'← Избери спорт',foot:'Всяка игра има свое предизвикателство на деня и пази напредъка ти отделно.',lists:'списъка',play:'Играй',and:'и',lang:'Език'}};
 let LG='es';
@@ -158,7 +158,7 @@ const HOME={es:'LaLiga',nl:'Eredivisie',de:'Bundesliga',it:'Serie A',el:'Super L
 let LI=LANGS.indexOf(LG),T=TX[LG];
 function applyLang(){
  LI=LANGS.indexOf(LG);T=TX[LG];
- document.documentElement.lang=LG;document.title=({"es": "Diez de Diez: juegos de fútbol y baloncesto tipo top 10", "nl": "Tien van Tien: top 10-quiz over voetbal en basketbal", "de": "Zehn von Zehn: Top-10-Quiz zu Fußball und Basketball", "it": "Dieci su Dieci: quiz top 10 di calcio e pallacanestro", "el": "Δέκα στα Δέκα: κουίζ top 10 για ποδόσφαιρο και μπάσκετ", "sv": "Tio av Tio: topp 10-quiz om fotboll och basket", "da": "Ti ud af Ti: top 10-quiz om fodbold og basketball", "bg": "Десет от десет: топ 10 куиз за футбол и баскетбол", "en": "Ten out of Ten: Top 10 Football and Basketball Quizzes"})[LG];
+ document.documentElement.lang=LG;document.title=({"es": "Pleno al diez: juegos de fútbol y baloncesto tipo top 10", "nl": "Tien van Tien: top 10-quiz over voetbal en basketbal", "de": "Zehn von Zehn: Top-10-Quiz zu Fußball und Basketball", "it": "Dieci su Dieci: quiz top 10 di calcio e pallacanestro", "el": "Δέκα στα Δέκα: κουίζ top 10 για ποδόσφαιρο και μπάσκετ", "sv": "Tio av Tio: topp 10-quiz om fotboll och basket", "da": "Ti ud af Ti: top 10-quiz om fodbold og basketball", "bg": "Десет от десет: топ 10 куиз за футбол и баскетбол", "en": "Perfect Ten: Top 10 Football and Basketball Quizzes"})[LG];
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[e.dataset.i]);
  $('lang').value=LG;$('lang').setAttribute('aria-label',T.lang);
 }

@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quiz de la NBA en español: adivina el top 10 | Diez de Diez</title>
+<title>Quiz de la NBA en español: adivina el top 10 | Pleno al diez</title>
 <meta name="description" content="¿Sabes los máximos anotadores de la historia de la NBA? Adivina la lista completa con solo tres fallos. Reto diario de récords, campeones, MVP y draft.">
 <link rel="icon" href="../icono.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Diez de Diez">
+<meta property="og:site_name" content="Pleno al diez">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Quiz de la NBA en español: adivina el top 10 | Diez de Diez">
+<meta property="og:title" content="Quiz de la NBA en español: adivina el top 10 | Pleno al diez">
 <meta property="og:description" content="¿Sabes los máximos anotadores de la historia de la NBA? Adivina la lista completa con solo tres fallos. Reto diario de récords, campeones, MVP y draft.">
 <link rel="canonical" href="https://martinezmorenojl-coder.github.io/diez-de-diez/nba/">
 <meta property="og:url" content="https://martinezmorenojl-coder.github.io/diez-de-diez/nba/">
 <meta property="og:image" content="https://martinezmorenojl-coder.github.io/diez-de-diez/compartir/nba.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Diez de Diez: Adivina el top 10 de la NBA">
+<meta property="og:image:alt" content="Pleno al diez: Adivina el top 10 de la NBA">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,12 +149,13 @@ nav{width:100%}nav button{flex:1 1 auto;padding:0 12px}
 .row{min-height:42px}.board{gap:5px}
 .q p{font-size:14px;line-height:1.4}
 }
+nav .son{flex:none!important;width:52px;padding:0!important}
 </style>
 </head>
 <body>
 <a id="toHome" href="../" style="display:block;background:#111;color:#fff;font:600 14px/1 system-ui,sans-serif;padding:12px 16px;text-decoration:none">← Todos los juegos</a>
 <header><div class="wrap top">
-  <h1>Diez de Diez NBA<small>Adivina la lista completa de la NBA</small></h1>
+  <h1>Pleno al diez NBA<small>Adivina la lista completa de la NBA</small></h1>
   <nav>
     <button id="tDaily" aria-pressed="true">Reto del día</button>
     <button id="tFree" aria-pressed="false">Todas las listas</button>
@@ -377,7 +378,7 @@ $('giveUp').addEventListener('click',()=>{S.over=true;msg('');save();render()});
 $('again').addEventListener('click',()=>show('free'));
 $('share').addEventListener('click',async()=>{
   const l=L(),sq=l.a.map((_,i)=>S.found.includes(i)?'🟨':'⬛').join('');
-  const t=`Diez de Diez NBA${S.mode==='daily'?' nº '+S.day:''}\n${l.t}\n${S.found.length}/${l.a.length} ${sq}\nFallos: ${3-S.lives}/3`;
+  const t=`Pleno al diez NBA${S.mode==='daily'?' nº '+S.day:''}\n${l.t}\n${S.found.length}/${l.a.length} ${sq}\nFallos: ${3-S.lives}/3`;
   try{await navigator.clipboard.writeText(t);msg('Resultado copiado.','good')}catch{msg('No se pudo copiar. Selecciona el texto: '+t.replace(/\n/g,' · '),'bad')}
 });
 
@@ -463,5 +464,6 @@ document.addEventListener('click',e=>{if(!isAdm()&&e.target.closest?.('#again'))
 if(RND){if(document.readyState==='complete')setTimeout(rnd,300);else addEventListener('load',()=>setTimeout(rnd,300))}
 }
 </script>
+<script src="../sonido.js"></script>
 </body>
 </html>
