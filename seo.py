@@ -53,6 +53,9 @@ SEO = {
     'tenis/': dict(locale='es_ES', titulo='Quiz de tenis: adivina el top 10 | Pleno al diez',
                    desc='¿Sabes quién ha ganado Roland Garros desde 2000? Adivina la lista completa con solo tres fallos. Reto diario de Grand Slam, ATP, WTA y Copa Davis, gratis.',
                    imagen=('Pleno al diez', 'Adivina el top 10 del tenis')),
+    'formula-1/': dict(locale='es_ES', titulo='Quiz de Fórmula 1: adivina el top 10 | Pleno al diez',
+                       desc='¿Sabes los pilotos con más victorias en la F1? Adivina la lista completa con solo tres fallos. Reto diario de campeones, circuitos y escuderías, gratis.',
+                       imagen=('Pleno al diez', 'Adivina el top 10 de la Fórmula 1')),
 }
 # La portada cambia de idioma sola y pone el título con JavaScript: el de cada idioma.
 TITULOS_PORTADA = {

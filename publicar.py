@@ -27,6 +27,7 @@ JUEGOS = {  # carpeta de origen: (dirección en la web, id del artifact en la po
     'diez-feb': ('primera-feb', '95Ke9ZxxPejrQj9pd7DtnM'),
     'diez-nfl': ('nfl', '8115SmTosPC4TRacMzKyXq'),
     'diez-tenis': ('tenis', 'CLwVcy6g9qRB5JmEmotpY8'),
+    'diez-f1': ('formula-1', 'DsSQNYCe1bJ6LSU9N3zKfk'),
 }
 ICONO = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#27113f"/>'
          '<g transform="translate(12 16) scale(.8)"><path d="M38 6 14 18 2 46 22 56 30 46V104H90V46L98 56 118 46 106 18 82 6Q60 24 38 6Z" fill="#ffd84d"/>'
