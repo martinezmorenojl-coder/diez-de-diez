@@ -7,6 +7,7 @@ a SEO (seo.py) y su imagen al compartir con imagenes.py (se guarda en CARPETA_OR
 """
 import html, json, pathlib, re, shutil, sys
 
+import serie
 from seo import GOOGLE, SEO, TITULOS_PORTADA
 
 PORTADA = 'C9AZjPv1ZwHMsuTq9pVR1B'
@@ -26,6 +27,7 @@ JUEGOS = {  # carpeta de origen: (dirección en la web, id del artifact en la po
     'diez-feb': ('primera-feb', '95Ke9ZxxPejrQj9pd7DtnM'),
     'diez-nfl': ('nfl', '8115SmTosPC4TRacMzKyXq'),
     'diez-tenis': ('tenis', 'CLwVcy6g9qRB5JmEmotpY8'),
+    'diez-f1': ('formula-1', 'DsSQNYCe1bJ6LSU9N3zKfk'),
     'diez-ciclismo': ('ciclismo', 'A6hU6vPiTiP4oZcTd8Skg2'),
 }
 ICONO = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#27113f"/>'
@@ -57,7 +59,7 @@ def convertir(s, raiz, ruta, url):
         titulos = json.dumps(TITULOS_PORTADA, ensure_ascii=False)
         s = cambiar(r'document\.title=T\.title', f'document.title=({titulos})[LG]', s, ruta)
     cab = [f'<meta name="description" content="{d}">', f'<link rel="icon" href="{raiz}icono.svg" type="image/svg+xml">',
-           '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Diez de Diez">',
+           '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Pleno al diez">',
            f'<meta property="og:locale" content="{seo["locale"]}">', f'<meta property="og:title" content="{t}">',
            f'<meta property="og:description" content="{d}">']
     if not ruta:
@@ -69,6 +71,7 @@ def convertir(s, raiz, ruta, url):
                 '<meta property="og:image:height" content="630">', f'<meta property="og:image:alt" content="{alt}">',
                 '<meta name="twitter:card" content="summary_large_image">']
     s = cambiar(r'<meta name="claude:search" content="[^"]*">', '\n'.join(cab), s, ruta)
+    s = serie.aplicar(s, ruta)
     if 'claude.ai' in s:
         raise SystemExit(f'Queda un enlace a claude.ai en «{ruta or "portada"}»: ¿falta un juego en JUEGOS?')
     return s
