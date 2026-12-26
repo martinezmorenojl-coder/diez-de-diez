@@ -307,6 +307,12 @@ const dayNo=()=>Math.floor((today()-DAY0)/864e5)+1;
 const CL=Object.keys(CLUBINFO);
 const ORDER=["gol-liga", "xi-ger", "berbatov", "c-LEV-g", "shamp", "gol-sel", "kupa", "c-LUD-p", "fg-multi", "top-12", "saper-94", "c-CSK-g", "g-levski", "stoichkov", "hold-2627", "int-sel", "c-LUD-g", "kupa-xxi", "fg-xxi", "tend-wc26-gol", "c-BOT-g", "sp-gol", "pj-liga", "lev-top", "shamp-91", "xi-fra", "c-LPD-g", "m-petrov", "top-02", "superkupa", "leg-94", "csk-e", "maraton", "fg-90", "c-LEV-p", "sp-god", "vtori", "trenyori-11", "c-SLA-g", "bojinov", "top-89", "lev-eg", "k-cska", "sp-saper", "csk-top", "fg-80", "top-rek", "c-LSF-g", "leg-04", "zheni", "lud-e", "l-penev", "top-chuzh", "c-CHM-g", "kval-94", "kupa-fin", "c-BER-g", "despodov", "lud-ep", "g-cska", "sp-mach", "top-multi", "c-LIT-g", "leg-98", "kostadinov", "csk-e18", "treti", "lev-94", "c-BOT-p", "top-77", "trenyori-91", "lud-eg", "fg-60", "c-C48-g", "evro-saper", "kupa-1", "c-LPD-p", "leg-96", "lev-ep", "g-slavia", "top-63", "c-SLA-p", "sp-66", "c-CHM-p", "k-slavia", "c-LSF-p", "c-BER-p", "c-C48-p"];
 /*TEND*/ORDER.push(...LISTS.filter(l=>l.g==="tend"&&!ORDER.includes(l.id)).map(l=>l.id));/*/TEND*/
+/*OCULTAS*/// Listas sin contrastar con una segunda fuente: no se muestran ni salen en el reto diario. Para recuperar una, quitar su id.
+{const X=new Set("c-CSK-g c-LPD-p c-LPD-g c-LSF-p c-LSF-g c-SLA-p c-SLA-g c-CHM-p c-CHM-g c-BER-p c-BER-g c-LIT-g c-C48-p c-C48-g".split(" ")),N0=Math.floor((Date.UTC(2026,11,27)-DAY0)/864e5),V=ORDER.filter(id=>!X.has(id)),P=new Set(ORDER.slice(0,N0)),
+  Q=[...V.filter(id=>!P.has(id)),...V.filter(id=>P.has(id))],quita=(a,f)=>a.splice(0,a.length,...a.filter(f)); // sigue por las que aún no han salido
+quita(LISTS,l=>!X.has(l.id));quita(CL,c=>LISTS.some(l=>l.club===c));quita(GROUPS,([g])=>LISTS.some(l=>l.g===g));
+ORDER.splice(0,ORDER.length,...Q.map((_,i)=>Q[(((i-N0)%Q.length)+Q.length)%Q.length]));}
+/*/OCULTAS*/
 const dailyList=()=>LISTS.find(l=>l.id===ORDER[((dayNo()-1)%ORDER.length+ORDER.length)%ORDER.length]);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('diezbg:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('diezbg:'+k,JSON.stringify(v))}catch{}}};
 
@@ -316,7 +322,7 @@ const L=()=>LISTS.find(l=>l.id===S.id);
 function newGame(mode,id){
   if(mode==='daily'){
     const saved=store.get('daily',null);
-    if(saved&&saved.day===dayNo()){S=saved;S.wrong=S.wrong.map(n=>LOOK[L().k].get(norm(n))||n);return render()}
+    if(saved&&saved.day===dayNo()&&LISTS.some(l=>l.id===saved.id)){S=saved;S.wrong=S.wrong.map(n=>LOOK[L().k].get(norm(n))||n);return render()}
     S={mode,id:dailyList().id,found:[],wrong:[],lives:3,over:false,day:dayNo()};
   }else S={mode,id,found:[],wrong:[],lives:3,over:false};
   render();
@@ -398,6 +404,7 @@ $('share').addEventListener('click',async()=>{
 // ---------- Vistas ----------
 const view=()=>$('free').hidden?'game':'free';
 let club=store.get('club','LEV');if(!CLUBINFO[club])club='LEV';
+if(CL.length&&!CL.includes(club))club=CL[0];
 function show(v){
   $('free').hidden=v!=='free';$('game').hidden=v==='free';
   $('tDaily').setAttribute('aria-pressed',v!=='free'&&S?.mode==='daily');$('tFree').setAttribute('aria-pressed',v==='free'||S?.mode==='free');

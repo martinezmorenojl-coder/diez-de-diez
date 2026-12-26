@@ -459,6 +459,12 @@ for(let i=0;i<160;i++){const c=CL[i%20],k=['p','g','d','e','s','x','o','f'][(Mat
 const ORDER=[];{let j=0;BASE.forEach((b,i)=>{ORDER.push(b);if(i)ORDER.push(...EXTRA.slice(j,j+=2))});ORDER.push(...EXTRA.slice(j))}
 /*TEND*/ORDER.push(...LISTS.filter(l=>l.g==="tend"&&!ORDER.includes(l.id)).map(l=>l.id));/*/TEND*/
 /*MIX*/{const FIX=Math.max(0,Math.floor((Date.UTC(2026,11,21)-DAY0)/864e5)+1),H=x=>[...x].reduce((n,c)=>(n*31+c.charCodeAt(0))%9973,7),R=ORDER.splice(FIX),by={},key=[];R.forEach(id=>{const g=(LISTS.find(l=>l.id===id)||{}).g||"?";(by[g]=by[g]||[]).push(id)});for(const [g,a] of Object.entries(by))a.forEach((id,i)=>key.push([(i+(H(g)%97)/970)/a.length,id]));key.sort((p,q)=>p[0]-q[0]);ORDER.push(...key.map(x=>x[1]))}/*/MIX*/
+/*OCULTAS*/// Listas sin contrastar con una segunda fuente: no se muestran ni salen en el reto diario. Para recuperar una, quitar su id.
+{const X=new Set("dt-prem dt-rm c-RM-e c-RM-s c-RM-x c-RM-o c-RM-f c-FCB-d c-FCB-e c-FCB-s c-FCB-x c-FCB-o c-FCB-f c-ATM-d c-ATM-e c-ATM-s c-ATM-x c-ATM-o c-ATM-f c-ATH-d c-ATH-e c-ATH-s c-ATH-o c-ATH-f c-BET-d c-BET-e c-BET-s c-BET-x c-BET-o c-BET-f c-CEL-d c-CEL-e c-CEL-s c-CEL-x c-CEL-o c-ALA-p c-ALA-g c-ALA-d c-ALA-e c-ALA-s c-ALA-x c-ALA-o c-ALA-f c-DEP-d c-DEP-e c-DEP-s c-DEP-x c-DEP-o c-DEP-f c-ELC-p c-ELC-g c-ELC-d c-ELC-s c-ELC-x c-ELC-o c-ELC-f c-ESP-d c-ESP-e c-ESP-s c-ESP-x c-ESP-o c-GET-p c-GET-g c-GET-d c-GET-e c-GET-s c-GET-x c-GET-o c-LEV-p c-LEV-g c-LEV-d c-LEV-s c-LEV-x c-LEV-o c-MAL-p c-MAL-g c-MAL-d c-MAL-e c-MAL-x c-MAL-o c-OSA-p c-OSA-g c-OSA-d c-OSA-s c-OSA-x c-OSA-o c-OSA-f c-RAC-p c-RAC-g c-RAC-d c-RAC-s c-RAC-x c-RAC-o c-RAY-p c-RAY-g c-RAY-d c-RAY-s c-RAY-x c-RAY-o c-RAY-f c-RSO-d c-RSO-e c-RSO-s c-RSO-x c-RSO-o c-RSO-f c-SEV-d c-SEV-e c-SEV-s c-SEV-x c-SEV-o c-SEV-f c-VAL-d c-VAL-e c-VAL-s c-VAL-x c-VAL-o c-VAL-f c-VIL-d c-VIL-e c-VIL-s c-VIL-x c-VIL-o cm-973 cm-1753 cm-2650 cm-159 cm-2296 cm-1090 cm-2495 cm-12429 cm-12503 cm-12581 cm-1288 cm-6326 ce-581_7 ce-1566_1 ce-5282_1 ce-1799_1 ce-3658_2 ce-3685_2 ce-2664_2 ce-95279_2 ce-2558_33 ce-697_6 ce-1098_30 ce-7360_8 cd-2_1 cd-2_7 cd-1_7 cd-2_33 cd-2_36 cd-1_14 cd-33_8 cd-6_30 cd-11_13 cd-36_38".split(" ")),N0=Math.floor((Date.UTC(2026,11,27)-DAY0)/864e5),V=ORDER.filter(id=>!X.has(id)),P=new Set(ORDER.slice(0,N0)),
+  Q=[...V.filter(id=>!P.has(id)),...V.filter(id=>P.has(id))],quita=(a,f)=>a.splice(0,a.length,...a.filter(f)); // sigue por las que aún no han salido
+quita(LISTS,l=>!X.has(l.id));quita(CL,c=>LISTS.some(l=>l.club===c));quita(GROUPS,([g])=>LISTS.some(l=>l.g===g));
+ORDER.splice(0,ORDER.length,...Q.map((_,i)=>Q[(((i-N0)%Q.length)+Q.length)%Q.length]));}
+/*/OCULTAS*/
 const dailyList=()=>LISTS.find(l=>l.id===ORDER[((dayNo()-1)%ORDER.length+ORDER.length)%ORDER.length]);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('decena:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('decena:'+k,JSON.stringify(v))}catch{}}};
 
@@ -468,7 +474,7 @@ const L=()=>LISTS.find(l=>l.id===S.id);
 function newGame(mode,id){
   if(mode==='daily'){
     const saved=store.get('daily',null);
-    if(saved&&saved.day===dayNo()){S=saved;return render()}
+    if(saved&&saved.day===dayNo()&&LISTS.some(l=>l.id===saved.id)){S=saved;return render()}
     S={mode,id:dailyList().id,found:[],wrong:[],lives:3,over:false,day:dayNo()};
   }else S={mode,id,found:[],wrong:[],lives:3,over:false};
   render();
@@ -550,6 +556,7 @@ $('share').addEventListener('click',async()=>{
 // ---------- Vistas ----------
 const view=()=>$('free').hidden?'game':'free';
 let club=store.get('club','RM');
+if(CL.length&&!CL.includes(club))club=CL[0];
 function show(v){
   $('free').hidden=v!=='free';$('game').hidden=v==='free';
   $('tDaily').setAttribute('aria-pressed',v!=='free'&&S?.mode==='daily');$('tFree').setAttribute('aria-pressed',v==='free'||S?.mode==='free');
