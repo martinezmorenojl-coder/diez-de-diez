@@ -190,7 +190,7 @@ nav .son{flex:none!important;width:52px;padding:0!important}
   </section>
 
   <section id="free" hidden>
-    <div class="q"><div><h2>Alle lijsten</h2><p>Kies er een en speel zo vaak je wilt. Onder „Per club” vind je de 18 clubs van de Eredivisie 2026-27. Je beste score wordt in deze browser bewaard.</p></div></div>
+    <div class="q"><div><h2>Alle lijsten</h2><p>Kies er een en speel zo vaak je wilt. Je beste score wordt in deze browser bewaard.</p></div></div>
     <div id="cards"></div>
   </section>
 
@@ -244,6 +244,12 @@ const ORDER=[];{let j=0;BASE.forEach((b,i)=>{ORDER.push(b);if(i)ORDER.push(...EX
 {const X=LISTS.filter(l=>l.g==='exp').map(l=>l.id);X.forEach((id,i)=>ORDER.splice(3+i*4,0,id))}
 /*TEND*/ORDER.push(...LISTS.filter(l=>l.g==="tend"&&!ORDER.includes(l.id)).map(l=>l.id));/*/TEND*/
 /*MIX*/{const FIX=Math.max(0,Math.floor((Date.UTC(2026,11,21)-DAY0)/864e5)+1),H=x=>[...x].reduce((n,c)=>(n*31+c.charCodeAt(0))%9973,7),R=ORDER.splice(FIX),by={},key=[];R.forEach(id=>{const g=(LISTS.find(l=>l.id===id)||{}).g||"?";(by[g]=by[g]||[]).push(id)});for(const [g,a] of Object.entries(by))a.forEach((id,i)=>key.push([(i+(H(g)%97)/970)/a.length,id]));key.sort((p,q)=>p[0]-q[0]);ORDER.push(...key.map(x=>x[1]))}/*/MIX*/
+/*OCULTAS*/// Listas sin contrastar con una segunda fuente: no se muestran ni salen en el reto diario. Para recuperar una, quitar su id.
+{const X=new Set("c-PSV-p c-PSV-g c-PSV-d c-PSV-e c-AJA-p c-AJA-g c-AJA-d c-AJA-e c-FEY-p c-FEY-g c-FEY-d c-FEY-e c-AZ-p c-AZ-g c-AZ-d c-AZ-e c-TWE-p c-TWE-g c-TWE-d c-TWE-e c-HEE-p c-HEE-g c-HEE-d c-UTR-p c-UTR-g c-UTR-d c-UTR-e c-GRO-p c-GRO-g c-GRO-d c-GRO-e c-NEC-p c-NEC-g c-NEC-d c-SPA-p c-SPA-g c-SPA-d c-GAE-p c-GAE-g c-GAE-d c-FOR-p c-FOR-g c-FOR-d c-PEC-p c-PEC-g c-PEC-d c-WIL-p c-WIL-g c-WIL-d c-ADO-p c-ADO-g c-ADO-d c-ADO-e c-EXC-p c-EXC-g c-EXC-d c-CAM-p c-CAM-g c-CAM-d c-TEL-p c-TEL-g c-TEL-d cm-3187 cm-4010 cm-4357 cm-4582 cm-8021 cm-72522 cm-74471 cm-142884 cm-150471 cm-152407 cm-153049 cm-182932 tp-1343-AJA tp-2029-AJA tp-3816-AJA tp-553-AJA tp-506-PSV tp-1269-PSV tp-862-FEY tp-502-FEY tp-34822-FEY tp-498-HEE tp-14058-TWE tp-2029-AZ dos-AJA-FEY dos-AJA-PSV dos-PSV-FEY dos-AJA-AZ dos-PSV-AZ dos-FEY-SPA dos-AJA-UTR dos-GRO-HEE dos-PSV-TWE dos-AJA-TWE c-AJA-p2 c-FEY-p2 c-AZ-p2 c-TWE-p2 c-UTR-p2 c-GRO-p2 c-SPA-p2 c-HEE-p2".split(" ")),N0=Math.floor((Date.UTC(2026,11,27)-DAY0)/864e5),V=ORDER.filter(id=>!X.has(id)),P=new Set(ORDER.slice(0,N0)),
+  Q=[...V.filter(id=>!P.has(id)),...V.filter(id=>P.has(id))],quita=(a,f)=>a.splice(0,a.length,...a.filter(f)); // sigue por las que aún no han salido
+quita(LISTS,l=>!X.has(l.id));quita(CL,c=>LISTS.some(l=>l.club===c));quita(GROUPS,([g])=>LISTS.some(l=>l.g===g));
+ORDER.splice(0,ORDER.length,...Q.map((_,i)=>Q[(((i-N0)%Q.length)+Q.length)%Q.length]));}
+/*/OCULTAS*/
 const dailyList=()=>LISTS.find(l=>l.id===ORDER[((dayNo()-1)%ORDER.length+ORDER.length)%ORDER.length]);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('decena-nl:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('decena-nl:'+k,JSON.stringify(v))}catch{}}};
 
@@ -253,7 +259,7 @@ const L=()=>LISTS.find(l=>l.id===S.id);
 function newGame(mode,id){
   if(mode==='daily'){
     const saved=store.get('daily',null);
-    if(saved&&saved.day===dayNo()){S=saved;return render()}
+    if(saved&&saved.day===dayNo()&&LISTS.some(l=>l.id===saved.id)){S=saved;return render()}
     S={mode,id:dailyList().id,found:[],wrong:[],lives:3,over:false,day:dayNo()};
   }else S={mode,id,found:[],wrong:[],lives:3,over:false};
   render();
@@ -335,6 +341,7 @@ $('share').addEventListener('click',async()=>{
 // ---------- Vistas ----------
 const view=()=>$('free').hidden?'game':'free';
 let club=store.get('club','AJA');if(!CLUBINFO[club])club='AJA';
+if(CL.length&&!CL.includes(club))club=CL[0];
 function show(v){
   $('free').hidden=v!=='free';$('game').hidden=v==='free';
   $('tDaily').setAttribute('aria-pressed',v!=='free'&&S?.mode==='daily');$('tFree').setAttribute('aria-pressed',v==='free'||S?.mode==='free');

@@ -190,7 +190,7 @@ nav .son{flex:none!important;width:52px;padding:0!important}
   </section>
 
   <section id="free" hidden>
-    <div class="q"><div><h2>Όλες οι λίστες</h2><p>Διάλεξε μία και παίξε όσες φορές θέλεις. Στο «Ανά σύλλογο» θα βρεις ΑΕΚ, ΠΑΟΚ, Ολυμπιακό και Παναθηναϊκό. Το καλύτερο σκορ σου αποθηκεύεται σε αυτόν τον browser.</p></div></div>
+    <div class="q"><div><h2>Όλες οι λίστες</h2><p>Διάλεξε μία και παίξε όσες φορές θέλεις. Το καλύτερο σκορ σου αποθηκεύεται σε αυτόν τον browser.</p></div></div>
     <div id="cards"></div>
   </section>
 
@@ -297,6 +297,12 @@ const CL=Object.keys(CLUBINFO);
 const ORDER=["gol-liga", "xi-2004", "campeones", "pj-aek", "int-sel", "sub-liga", "pichichi", "copas", "gol-paok", "ligas-pao", "gol-sel", "dt-oly", "pj-liga", "riv-2004", "final-copa", "gol-aek", "no-oly", "sl-2627", "pj-paok", "sub-copa", "torneos", "ligas-aek", "dobletes", "psap-ext", "dt-pao", "ext-liga", "psap-gr", "ext-pao", "psap-dt", "extg-pao", "pich-clubs", "gol-liga-2", "copas-paok", "aek-11", "copa-sin", "pich-oly", "pj-liga-2", "fin-paok", "psap-dt-cl", "ligas-sal", "paok-g-11", "copas-aek"];
 /*TEND*/ORDER.push(...LISTS.filter(l=>l.g==="tend"&&!ORDER.includes(l.id)).map(l=>l.id));/*/TEND*/
 /*MIX*/{const FIX=Math.max(0,Math.floor((Date.UTC(2026,11,21)-DAY0)/864e5)+1),H=x=>[...x].reduce((n,c)=>(n*31+c.charCodeAt(0))%9973,7),R=ORDER.splice(FIX),by={},key=[];R.forEach(id=>{const g=(LISTS.find(l=>l.id===id)||{}).g||"?";(by[g]=by[g]||[]).push(id)});for(const [g,a] of Object.entries(by))a.forEach((id,i)=>key.push([(i+(H(g)%97)/970)/a.length,id]));key.sort((p,q)=>p[0]-q[0]);ORDER.push(...key.map(x=>x[1]))}/*/MIX*/
+/*OCULTAS*/// Listas sin contrastar con una segunda fuente: no se muestran ni salen en el reto diario. Para recuperar una, quitar su id.
+{const X=new Set("pj-aek gol-aek pj-paok gol-paok dt-oly dt-pao ext-pao extg-pao".split(" ")),N0=Math.floor((Date.UTC(2026,11,27)-DAY0)/864e5),V=ORDER.filter(id=>!X.has(id)),P=new Set(ORDER.slice(0,N0)),
+  Q=[...V.filter(id=>!P.has(id)),...V.filter(id=>P.has(id))],quita=(a,f)=>a.splice(0,a.length,...a.filter(f)); // sigue por las que aún no han salido
+quita(LISTS,l=>!X.has(l.id));quita(CL,c=>LISTS.some(l=>l.club===c));quita(GROUPS,([g])=>LISTS.some(l=>l.g===g));
+ORDER.splice(0,ORDER.length,...Q.map((_,i)=>Q[(((i-N0)%Q.length)+Q.length)%Q.length]));}
+/*/OCULTAS*/
 const dailyList=()=>LISTS.find(l=>l.id===ORDER[((dayNo()-1)%ORDER.length+ORDER.length)%ORDER.length]);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('diezgr:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('diezgr:'+k,JSON.stringify(v))}catch{}}};
 
@@ -306,7 +312,7 @@ const L=()=>LISTS.find(l=>l.id===S.id);
 function newGame(mode,id){
   if(mode==='daily'){
     const saved=store.get('daily',null);
-    if(saved&&saved.day===dayNo()){S=saved;return render()}
+    if(saved&&saved.day===dayNo()&&LISTS.some(l=>l.id===saved.id)){S=saved;return render()}
     S={mode,id:dailyList().id,found:[],wrong:[],lives:3,over:false,day:dayNo()};
   }else S={mode,id,found:[],wrong:[],lives:3,over:false};
   render();
@@ -388,6 +394,7 @@ $('share').addEventListener('click',async()=>{
 // ---------- Vistas ----------
 const view=()=>$('free').hidden?'game':'free';
 let club=store.get('club','AEK');if(!CLUBINFO[club])club='AEK';
+if(CL.length&&!CL.includes(club))club=CL[0];
 function show(v){
   $('free').hidden=v!=='free';$('game').hidden=v==='free';
   $('tDaily').setAttribute('aria-pressed',v!=='free'&&S?.mode==='daily');$('tFree').setAttribute('aria-pressed',v==='free'||S?.mode==='free');
