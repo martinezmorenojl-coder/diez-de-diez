@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Pone en las páginas el nombre de la serie y el sonido de los juegos.
+"""Pone en las páginas el nombre de la serie, el sonido de los juegos y, en la portada, el enlace a la principal.
 
 publicar.py lo aplica solo al regenerar la web. El sonido está en docs/sonido.js.
 Uso directo, sobre la web ya generada (se puede repetir): python3 serie.py CARPETA_DEL_REPO
 """
-import pathlib, sys
+import pathlib, re, sys
 
 # Los demás idiomas conservan su nombre (Tien van Tien, Zehn von Zehn…)
 NOMBRES = {'Diez de Diez': 'Pleno al diez', 'Ten out of Ten': 'Perfect Ten'}
@@ -26,9 +26,35 @@ def sonido(s):
     return s[:j] + '<script src="../sonido.js"></script>\n' + s[j:]
 
 
+# La portada que reúne todos los juegos, y su nombre en cada idioma. Solo está en español e inglés: el enlace le pasa el idioma si es uno de los dos.
+PRINCIPAL = '../'
+INICIO = {'es': 'Juegos del día', 'nl': 'Spellen van de dag', 'de': 'Spiele des Tages', 'it': 'Giochi del giorno', 'el': 'Παιχνίδια της ημέρας',
+          'sv': 'Dagens spel', 'en': 'Games of the day', 'da': 'Dagens spil', 'bg': 'Игри на деня'}
+
+
+def cambia(s, viejo, nuevo):
+    if s.count(viejo) != 1:
+        raise SystemExit(f'No encuentro una sola vez «{viejo}» en la portada')
+    return s.replace(viejo, nuevo)
+
+
+def inicio(s, url=PRINCIPAL, extra=''):
+    """Enlace de la portada de Pleno al diez a la portada principal."""
+    if 'id="inicio"' in s:
+        return s
+    s = cambia(s, '</style>', '.ini{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:-12px;justify-self:start;color:var(--ink);font-weight:700;text-underline-offset:4px}'
+               '.ini::before{content:"";width:9px;height:9px;margin-left:3px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}\n</style>')
+    s = cambia(s, '<header class="top">', f'<a class="ini" id="inicio" href="{url}"{extra} data-i="ini">{INICIO["es"]}</a>\n<header class="top">')
+    for lang, texto in INICIO.items():
+        s, n = re.subn(rf"^{lang}:\{{(?=day:)", lambda m: f"{m[0]}ini:'{texto}',", s, flags=re.M)
+        if n != 1:
+            raise SystemExit(f'No encuentro los textos en «{lang}» de la portada')
+    return cambia(s, "\n $('lang').value=LG;", "\n $('inicio').href=$('inicio').href.replace(/#.*|$/,LG==='es'||LG==='en'?'#idioma-'+LG:'');\n $('lang').value=LG;")
+
+
 def aplicar(s, ruta):
     s = nombre(s)
-    return sonido(s) if ruta else s
+    return sonido(s) if ruta else inicio(s)
 
 
 if __name__ == '__main__':
