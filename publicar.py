@@ -83,6 +83,8 @@ def main():
     paginas = [('portada', '', './')] + [(c, d + '/', '../') for c, (d, _) in JUEGOS.items()]
     listas = [(ruta, convertir((origen / c / 'index.html').read_text(encoding='utf-8'), raiz, ruta, url))
               for c, ruta, raiz in paginas]
+    juegos = {ruta.strip('/'): s for ruta, s in listas if ruta}
+    listas = [(ruta, s if ruta else serie.cuenta(s, juegos)) for ruta, s in listas]
     for ruta, s in listas:
         (docs / ruta).mkdir(parents=True, exist_ok=True)
         (docs / ruta / 'index.html').write_text(s, encoding='utf-8')
